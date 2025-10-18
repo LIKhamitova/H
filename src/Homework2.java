@@ -132,7 +132,6 @@ enum listOperation {
 //Валидация
 class  Validation{
     public boolean runValidation(String[] input) {
-        boolean result = false;
         /* Список доступных проверок:
         1. Строка не должна быть пустой
         2. Выражение должно содержать только три аргумента
@@ -143,26 +142,23 @@ class  Validation{
             if(this.checkOperand(input[0])){
                 if(this.checkOperand(input[2])){
                     if(this.checkOperation(input[1] )){
-                        result = true;
+                        return true;
                     }
                 }
             }
         }
-
-        if (!result) {
             System.out.println("Повторите ввод");
-        }
-        return  result;
+            return false;
     }
 
     // Проверка операндов
     private boolean checkOperand(String operand) {
         String reg = "^[-]?\\d+$"; // могут быть только числа и знак минус
-        boolean checkResult = operand.matches(reg); //проверка первого операнда
-        if(!checkResult) {
+        if(!operand.matches(reg)) {
             System.out.println("Операнд:" + operand + "не является целым числом");
+            return false;
         }
-        return checkResult;
+        return true;
     }
     // Проверка размерности строки
     private boolean checkLength(String[] input) {
@@ -178,16 +174,14 @@ class  Validation{
     }
     //Проверка операции
     private boolean checkOperation( String input) {
-        boolean result = false;
         try{
             listOperation name =  listOperation.getName(input);
-            result = true;
+            return true;
         }
         catch(IllegalArgumentException e) {
             System.out.println("Не удалось найти допустимую операцию");
-        };
-
-        return  result;
+            return false;
+        }
     }
 }
 
@@ -298,12 +292,8 @@ class  operationExponentiation extends Operation {
     }
     @Override
     public void calculate( ){
-        if ( this.b < 0 &&  this.a == 0) {
-            System.out.println("Ошибка. Нельзя возводить ноль в отрицательную степень");
-        }
-        else {
             double exponent = Math.pow(this.a, this.b) ;
             System.out.println("Результат:" + exponent );
-        }
+
     }
 }
